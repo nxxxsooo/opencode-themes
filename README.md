@@ -29,7 +29,7 @@ OpenCode Themes bring the terminal to your writing tools — deep blacks, precis
 
 | Editor | Status | Source |
 |--------|--------|--------|
-| <img src="https://img.shields.io/badge/Obsidian-d19af8?style=flat-square&logo=obsidian&logoColor=white" /> | ✅ Published to Community Themes | [`obsidian/`](obsidian/) · [Standalone Repo](https://github.com/nxxxsooo/obsidian-opencode-theme) |
+| <img src="https://img.shields.io/badge/Obsidian-d19af8?style=flat-square&logo=obsidian&logoColor=white" /> | ✅ Published to Community Themes | [obsidian-opencode-theme](https://github.com/nxxxsooo/obsidian-opencode-theme) |
 | <img src="https://img.shields.io/badge/Typora-5fd4bb?style=flat-square" /> | ✅ Ready | [`typora/`](typora/) |
 | <img src="https://img.shields.io/badge/Ghostty-fab283?style=flat-square" /> | ✅ Ready | [`ghostty/`](ghostty/) |
 | <img src="https://img.shields.io/badge/Pi-5c9cf5?style=flat-square" /> | ✅ Ready | [`pi/`](pi/) |
@@ -68,9 +68,6 @@ Complete token coverage — keywords, strings, functions, properties, operators 
 #### 🖨️ Print Ready (Typora)
 Clean light export for PDF and print output.
 
-#### 🎨 Accent Customizable (Obsidian)
-Override the purple accent via **Settings → Appearance → Accent Color**.
-
 #### 🀄 CJK Optimized
 PingFang SC / Noto Sans SC for beautiful Chinese/Japanese/Korean text.
 
@@ -89,7 +86,7 @@ PingFang SC / Noto Sans SC for beautiful Chinese/Japanese/Korean text.
 
 **Manual:**
 
-1. Download [`theme.css`](obsidian/theme.css) and [`manifest.json`](obsidian/manifest.json)
+1. Download `theme.css` and `manifest.json` from the [latest release](https://github.com/nxxxsooo/obsidian-opencode-theme/releases/latest)
 2. Create folder: `{vault}/.obsidian/themes/OpenCode/`
 3. Place both files in the folder
 4. Enable in **Settings** → **Appearance** → **Themes**
@@ -181,10 +178,8 @@ echo "✅ Pi OpenCode theme installed — select opencode in /settings"
 
 ```
 opencode-themes/
-├── obsidian/           # Obsidian theme
-│   ├── theme.css       # Main theme stylesheet
-│   ├── manifest.json   # Obsidian manifest
-│   └── screenshot.png  # Theme preview
+├── obsidian/           # Preview only; source: obsidian-opencode-theme
+│   └── screenshot.png
 ├── typora/             # Typora theme
 │   ├── opencode.css    # Main theme stylesheet
 │   └── opencode/       # Asset folder (fonts/images)
