@@ -9,22 +9,180 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 const mix = (a, b, t) =>
   "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("")
 
-export const palette = {
-  dark: {
-    bg: "#1b1740", panel: "#14103a", high: "#2f2960", max: "#443c7d", deep: "#0f0c2c",
-    text: "#fff6ea", muted: "#aaa2cc", strongText: "#ffffff",
-    orange: "#ff6a3d", red: "#ff5c7c", yellow: "#ffd28a", green: "#7fe08a", lime: "#c9f13d",
-    cyan: "#8fdcf5", blue: "#8fb4ff", purple: "#b9a5ff", pink: "#ff9ecb",
-    fill: "#ff6a3d", onFill: "#14103a", border: "#3b3470", addBg: "#1d3a3c", delBg: "#46183f",
+// accent: headings and links. fill: buttons, with onFill text. focus: thin lines, dots and icons.
+export const variants = [
+  {
+    id: "daruma", name: "Daruma",
+    palette: {
+      dark: {
+        bg: "#1b1740",
+        panel: "#14103a",
+        high: "#2f2960",
+        max: "#443c7d",
+        deep: "#0f0c2c",
+        text: "#fff6ea",
+        muted: "#aaa2cc",
+        strongText: "#ffffff",
+        orange: "#ff6a3d",
+        red: "#ff5c7c",
+        yellow: "#ffd28a",
+        green: "#7fe08a",
+        lime: "#c9f13d",
+        cyan: "#8fdcf5",
+        blue: "#8fb4ff",
+        purple: "#b9a5ff",
+        pink: "#ff9ecb",
+        fill: "#ff6a3d",
+        onFill: "#14103a",
+        border: "#3b3470",
+        addBg: "#1d3a3c",
+        delBg: "#46183f",
+        accent: "#ff6a3d",
+        focus: "#ff6a3d",
+      },
+      light: {
+        bg: "#fff6ea",
+        panel: "#ffe9cf",
+        high: "#fbdfbe",
+        max: "#f2d0a8",
+        deep: "#fdeedb",
+        text: "#14103a",
+        muted: "#5b5578",
+        strongText: "#0c0928",
+        orange: "#b5360f",
+        red: "#b0103f",
+        yellow: "#765200",
+        green: "#1b6830",
+        lime: "#4b6000",
+        cyan: "#0a5d7c",
+        blue: "#2c50a8",
+        purple: "#5638b8",
+        pink: "#a01f68",
+        fill: "#ff6a3d",
+        onFill: "#14103a",
+        border: "#e3c9a8",
+        addBg: "#dff0c8",
+        delBg: "#ffd9dc",
+        accent: "#b5360f",
+        focus: "#ff6a3d",
+      },
+    },
   },
-  light: {
-    bg: "#fff6ea", panel: "#ffe9cf", high: "#fbdfbe", max: "#f2d0a8", deep: "#fdeedb",
-    text: "#14103a", muted: "#5b5578", strongText: "#0c0928",
-    orange: "#b5360f", red: "#b0103f", yellow: "#765200", green: "#1b6830", lime: "#4b6000",
-    cyan: "#0a5d7c", blue: "#2c50a8", purple: "#5638b8", pink: "#a01f68",
-    fill: "#ff6a3d", onFill: "#14103a", border: "#e3c9a8", addBg: "#dff0c8", delBg: "#ffd9dc",
+  {
+    id: "daruma-lime", name: "Daruma Lime",
+    palette: {
+      dark: {
+        bg: "#1b1a2c",
+        panel: "#171626",
+        high: "#2b2a40",
+        max: "#3f3d5a",
+        deep: "#121120",
+        text: "#f6f5ee",
+        muted: "#a6a4bc",
+        strongText: "#ffffff",
+        orange: "#ff6a3d",
+        red: "#ff6b85",
+        yellow: "#ffd28a",
+        green: "#5fdcaa",
+        lime: "#c9f13d",
+        cyan: "#8fdcf5",
+        blue: "#8fb4ff",
+        purple: "#b9a5ff",
+        pink: "#ff9ecb",
+        fill: "#c9f13d",
+        onFill: "#14103a",
+        border: "#35344e",
+        addBg: "#173a35",
+        delBg: "#44202f",
+        accent: "#c9f13d",
+        focus: "#c9f13d",
+      },
+      light: {
+        bg: "#fcfcf8",
+        panel: "#f1f2ea",
+        high: "#e6eada",
+        max: "#d5dbc4",
+        deep: "#f6f7f1",
+        text: "#14103a",
+        muted: "#56566a",
+        strongText: "#0c0928",
+        orange: "#b5360f",
+        red: "#b0103f",
+        yellow: "#7d4e00",
+        green: "#00705a",
+        lime: "#486000",
+        cyan: "#075e78",
+        blue: "#2c50a8",
+        purple: "#5638b8",
+        pink: "#9c2066",
+        fill: "#c9f13d",
+        onFill: "#14103a",
+        border: "#dcdfd0",
+        addBg: "#dcf1e4",
+        delBg: "#fde0e3",
+        accent: "#486000",
+        focus: "#486000",
+      },
+    },
   },
-}
+  {
+    id: "daruma-indigo", name: "Daruma Indigo",
+    palette: {
+      dark: {
+        bg: "#1b1a38",
+        panel: "#15142f",
+        high: "#2c2c57",
+        max: "#403f73",
+        deep: "#100f27",
+        text: "#f5f5f8",
+        muted: "#a5a6c0",
+        strongText: "#ffffff",
+        orange: "#ff925f",
+        red: "#ff6381",
+        yellow: "#ffd98a",
+        green: "#5fdcaa",
+        lime: "#c9f13d",
+        cyan: "#86dbe8",
+        blue: "#74c7ff",
+        purple: "#dca8ff",
+        pink: "#ff925f",
+        fill: "#c9f13d",
+        onFill: "#14103a",
+        border: "#36356a",
+        addBg: "#173a35",
+        delBg: "#44202f",
+        accent: "#a3b5ff",
+        focus: "#c9f13d",
+      },
+      light: {
+        bg: "#fdfdfb",
+        panel: "#f1f2f6",
+        high: "#e5e8f5",
+        max: "#d2d7ec",
+        deep: "#f7f7f9",
+        text: "#14103a",
+        muted: "#57566f",
+        strongText: "#0c0928",
+        orange: "#b04308",
+        red: "#b0103f",
+        yellow: "#765200",
+        green: "#00705a",
+        lime: "#486000",
+        cyan: "#08656f",
+        blue: "#0a6a9e",
+        purple: "#6b35b0",
+        pink: "#b04308",
+        fill: "#c9f13d",
+        onFill: "#14103a",
+        border: "#dddfe8",
+        addBg: "#dcf1e4",
+        delBg: "#fde0e3",
+        accent: "#2f45a6",
+        focus: "#2f45a6",
+      },
+    },
+  },
+]
 
 const HUES = ["red", "orange", "yellow", "green", "cyan", "blue", "purple"]
 const scale = (p, c) =>
@@ -40,12 +198,12 @@ const mode = (p) => ({
       600: p.high, 700: p.panel, 800: p.bg, 900: p.deep,
     },
     ...Object.fromEntries(HUES.map((h) => [h, scale(p, p[h])])),
-    accent: "$hue.cyan", interactive: "$hue.orange", neutral: "$hue.gray",
+    accent: "$hue.cyan", interactive: scale(p, p.accent), neutral: "$hue.gray",
   },
   text: { action: { primary: { $focused: p.onFill }, destructive: { base: p.bg } } },
   background: { action: { primary: { $hovered: p.high, $focused: p.fill }, secondary: { $hovered: p.high } } },
   border: { base: p.border },
-  scrollbar: { base: p.fill },
+  scrollbar: { base: p.focus },
   diff: {
     background: { added: p.addBg, removed: p.delBg },
     lineNumber: { text: p.muted, background: { added: p.addBg, removed: p.delBg } },
@@ -55,7 +213,7 @@ const mode = (p) => ({
 })
 
 const source = JSON.parse(readFileSync(join(here, "dracula-base.json"), "utf8"))
-export const tui = { $schema: source.$schema, base: source.base, light: mode(palette.light), dark: mode(palette.dark) }
+const tui = ({ light, dark }) => ({ $schema: source.$schema, base: source.base, light: mode(light), dark: mode(dark) })
 
 const gui = (p, dark) => {
   const a = dark ? "alpha-light" : "alpha-dark"
@@ -65,15 +223,15 @@ const gui = (p, dark) => {
     "background-bg-base": p.bg, "background-bg-deep": dark ? p.deep : p.panel,
     "background-bg-layer-01": dark ? mix(p.bg, p.high, 0.5) : p.panel, "background-bg-layer-02": p.high,
     "background-bg-layer-03": mix(p.high, p.max, 0.5), "background-bg-layer-04": p.max,
-    "background-bg-accent": p.fill, "background-bg-code-path": mix(p.orange, p.bg, 0.86),
+    "background-bg-accent": p.fill, "background-bg-code-path": mix(p.accent, p.bg, 0.86),
     "text-text-base": p.text, "text-text-muted": p.muted, "text-text-faint": mix(p.muted, p.bg, 0.2),
-    "text-text-accent": p.orange, "text-text-accent-hover": mix(p.orange, p.strongText, 0.3),
-    "text-text-code-accent": p.orange, "text-text-code-path": p.orange,
+    "text-text-accent": p.accent, "text-text-accent-hover": mix(p.accent, p.strongText, 0.3),
+    "text-text-code-accent": p.accent, "text-text-code-path": p.accent,
     "icon-icon-base": p.text, "icon-icon-muted": p.muted, "icon-icon-faint": mix(p.muted, p.bg, 0.5),
-    "icon-icon-accent": p.orange, "icon-icon-accent-hover": mix(p.orange, p.strongText, 0.3),
+    "icon-icon-accent": p.accent, "icon-icon-accent-hover": mix(p.accent, p.strongText, 0.3),
     "border-border-base": `${a}-10`, "border-border-muted": `${a}-8`, "border-border-strong": `${a}-20`,
-    "border-border-focus": p.fill,
-    "agent-plan-solid": p.cyan, "agent-build-solid": p.orange, "agent-explore-solid": p.yellow,
+    "border-border-focus": p.focus,
+    "agent-plan-solid": p.cyan, "agent-build-solid": p.accent, "agent-explore-solid": p.yellow,
     "agent-review-solid": p.green, "agent-writer-solid": p.pink,
   }
   for (const [name, s] of Object.entries(states))
@@ -81,12 +239,12 @@ const gui = (p, dark) => {
   return {
     palette: {
       neutral: p.bg, ink: p.text, primary: p.fill, success: p.green, warning: p.yellow, error: p.red,
-      info: p.purple, accent: p.orange, interactive: p.orange, diffAdd: p.green, diffDelete: p.red,
+      info: p.purple, accent: p.accent, interactive: p.accent, diffAdd: p.green, diffDelete: p.red,
     },
     overrides: {
       "text-stronger": p.strongText, "text-strong": p.text, "text-base": p.text, "text-weak": p.muted,
       "background-stronger": p.panel, "surface-raised-stronger-non-alpha": p.high,
-      "surface-raised-base-hover": p.high, "icon-interactive-base": p.fill,
+      "surface-raised-base-hover": p.high, "icon-interactive-base": p.focus,
       "syntax-comment": p.muted, "syntax-string": p.yellow, "syntax-keyword": p.pink, "syntax-primitive": p.lime,
       "syntax-property": p.cyan, "syntax-type": p.cyan, "syntax-constant": p.purple,
       "syntax-punctuation": p.muted, "syntax-operator": p.pink, "syntax-regexp": p.text,
@@ -95,14 +253,14 @@ const gui = (p, dark) => {
     v2Overrides,
   }
 }
-export const guiTheme = { id: "daruma", name: "Daruma", light: gui(palette.light, false), dark: gui(palette.dark, true) }
+const guiThemes = variants.map(({ id, name, palette }) => ({ id, name, light: gui(palette.light, false), dark: gui(palette.dark, true) }))
 
 mkdirSync(join(here, "tui"), { recursive: true })
 mkdirSync(join(here, "gui"), { recursive: true })
-writeFileSync(join(here, "tui/daruma.json"), JSON.stringify(tui, null, 2) + "\n")
+for (const { id, palette } of variants) writeFileSync(join(here, `tui/${id}.json`), JSON.stringify(tui(palette), null, 2) + "\n")
 writeFileSync(
   join(here, "gui/init.ts"),
-  `import plugin from "@opencode/plugin"\n\n// Generated by ../build.mjs.\nconst theme = ${JSON.stringify(guiTheme, null, 2)}\n\nexport default plugin.defineWindow((ctx) => {\n  ctx.AddTheme(theme)\n})\n`,
+  `import plugin from "@opencode/plugin"\n\n// Generated by ../build.mjs.\nconst themes = ${JSON.stringify(guiThemes, null, 2)}\n\nexport default plugin.defineWindow((ctx) => {\n  for (const theme of themes) ctx.AddTheme(theme)\n})\n`,
 )
 writeFileSync(
   join(here, "gui/plugin.toml"),
@@ -117,8 +275,9 @@ const contrast = (a, b) => {
   const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m)
   return +((x + 0.05) / (y + 0.05)).toFixed(2)
 }
-for (const [name, p] of Object.entries(palette)) {
-  const fg = ["text", "muted", ...HUES, "lime", "pink"]
+for (const { id, palette } of variants) for (const [mode, p] of Object.entries(palette)) {
+  const name = `${id} ${mode}`
+  const fg = ["text", "muted", "accent", ...HUES, "lime", "pink"]
   for (const bg of ["bg", "panel", "high"])
     console.log(name, bg, fg.map((f) => `${f} ${contrast(p[f], p[bg])}`).join("  "))
   console.log(name, "onFill", contrast(p.onFill, p.fill), "add", contrast(p.green, p.addBg), "del", contrast(p.red, p.delBg))
@@ -126,6 +285,7 @@ for (const [name, p] of Object.entries(palette)) {
 
 const out = process.argv[2]
 if (out) {
+  const { palette } = variants.find(({ id }) => id === (process.argv[3] ?? "daruma"))
   const code = `<i class=c>// 计算本周剩余额度</i>\n<i class=k>export function</i> <i class=f>remaining</i>(used: <i class=t>number</i>) {\n  <i class=k>const</i> label <i class=k>=</i> <i class=s>"本周额度"</i>\n  <i class=k>return</i> { label, left: <i class=n>100</i> <i class=k>-</i> used }\n}`
   const diff = `<div class=del>- const theme = "dracula"</div><div class=add>+ const theme = "daruma"</div>`
   const card = (n) => `<section class="${n}"><h2>TUI · ${n === "dark" ? "Daruma" : "Amurad"}</h2><div class=tui><main><div class=user>把主题换成我的个人配色</div><p><b class=h># 配色方案</b></p><p>以 <i class=f>Dracula</i> 为基准，<i class=l>个人站色板</i>替换强调色。</p><pre>${code}</pre>${diff}<p><i class=ok>✓ 通过</i>  <i class=warn>! 警告</i>  <i class=err>✗ 错误</i>  <i class=c>次要文字</i></p><div class=input><b class=h>Build</b> <i class=c>Claude Opus 5.6</i></div></main><aside><b>会话</b><div class=sel>个人主题</div><div>额度检查</div><div class=c>博客封面</div></aside></div></section><section class="${n}"><h2>GUI · ${n === "dark" ? "Daruma" : "Amurad"}</h2><div class=gui><aside><b>Designs</b><div class=gsel>个人主题</div><div>额度检查</div><div class=c>博客封面</div></aside><main><div class=bubble>把主题换成我的个人配色</div><h3>配色方案</h3><p>以 Dracula 为基准，<i class=l2>个人站色板</i>替换强调色。</p><pre>${code}</pre>${diff}<div class=composer><span class=c>输入消息</span><button>发送</button></div></main></div></section>`
@@ -137,10 +297,10 @@ section{background:var(--deep);color:var(--text);padding:20px}h2{font-size:13px;
 .tui,.gui{display:flex;background:var(--bg);border:1px solid var(--border);min-height:460px}.gui{border-radius:12px;overflow:hidden}main{flex:1;padding:18px;min-width:0}
 .tui,.tui pre,pre{font-family:Menlo,"PingFang SC",monospace;font-size:13px}aside{width:150px;padding:18px 12px;background:var(--panel)}aside div{padding:4px 8px}
 pre{background:var(--panel);padding:12px;overflow:auto}.gui pre{border-radius:8px}.user{background:var(--panel);border-left:3px solid var(--fill);padding:10px}
-.sel{background:var(--fill);color:var(--onFill)}.gsel{background:var(--high);border-radius:6px}.input{background:var(--high);border-left:3px solid var(--fill);padding:10px}
+.sel{background:var(--fill);color:var(--onFill)}.gsel{background:var(--high);border-radius:6px}.input{background:var(--high);border-left:3px solid var(--focus);padding:10px}
 .bubble{background:var(--high);border-radius:12px;padding:8px 14px;width:fit-content;margin-left:auto}.composer{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:14px}
 button{background:var(--fill);color:var(--onFill);border:0;border-radius:8px;padding:6px 14px;font-weight:700}
-.c{color:var(--muted)}.k{color:var(--pink)}.f{color:var(--lime)}.t,.l{color:var(--cyan)}.s,.warn{color:var(--yellow)}.n{color:var(--purple)}.h,.l2{color:var(--orange)}.ok{color:var(--green)}.err{color:var(--red)}
+.c{color:var(--muted)}.k{color:var(--pink)}.f{color:var(--lime)}.t,.l{color:var(--cyan)}.s,.warn{color:var(--yellow)}.n{color:var(--purple)}.h,.l2{color:var(--accent)}.ok{color:var(--green)}.err{color:var(--red)}
 .add{background:var(--addBg);color:var(--green)}.del{background:var(--delBg);color:var(--red)}.add,.del{font:13px/1.7 Menlo,monospace;padding:0 12px}
 </style>${card("dark")}${card("light")}</html>`)
 }
