@@ -210,6 +210,11 @@ const syntax = (p) => {
   }
 }
 
+const tuiSyntax = (p) => {
+  const { property, ...rest } = syntax(p)
+  return rest
+}
+
 const mode = (p) => ({
   hue: {
     gray: {
@@ -227,7 +232,7 @@ const mode = (p) => ({
     background: { added: p.addBg, removed: p.delBg },
     lineNumber: { text: p.muted, background: { added: p.addBg, removed: p.delBg } },
   },
-  syntax: p.syntax ? syntax(p) : { keyword: p.pink, operator: p.pink, function: p.lime, number: p.purple },
+  syntax: p.syntax ? tuiSyntax(p) : { keyword: p.pink, operator: p.pink, function: p.lime, number: p.purple },
   markdown: { linkText: p.pink, imageText: p.pink, code: p.lime, strong: p.yellow },
 })
 
