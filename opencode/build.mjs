@@ -9,7 +9,7 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 const mix = (a, b, t) =>
   "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("")
 
-// side: desktop sidebar in light mode, panel when absent. select: selected and hovered rows in the desktop app. accent: headings and links. fill: buttons, with onFill text. focus: thin lines, dots and icons.
+// side: desktop sidebar in light mode, panel when absent. select: selected rows in the desktop app, hover: hovered rows. button: main desktop buttons, with onButton text. code: code blocks. syntax: reduced code colours, everything else uses rest. accent: headings and links. fill: buttons, with onFill text. focus: thin lines, dots and icons.
 export const variants = [
   {
     id: "daruma", name: "Daruma",
@@ -100,14 +100,14 @@ export const variants = [
         focus: "#c9f13d",
       },
       light: {
-        bg: "#ffffff",
-        panel: "#f6f6f3",
+        bg: "#fafaf7",
+        panel: "#f1f1ec",
         high: "#dcf77f",
         max: "#c9f13d",
-        deep: "#fafaf8",
-        text: "#14103a",
-        muted: "#4a4668",
-        strongText: "#0c0928",
+        deep: "#f5f5f1",
+        text: "#28263a",
+        muted: "#5a586c",
+        strongText: "#14121f",
         red: "#cc0033",
         orange: "#bf3600",
         yellow: "#805000",
@@ -119,13 +119,18 @@ export const variants = [
         pink: "#c00070",
         fill: "#c9f13d",
         onFill: "#14103a",
-        border: "#dfdfd8",
+        border: "#dcdcd4",
         addBg: "#b8f5c8",
         delBg: "#ffc9d2",
         accent: "#4a1fd6",
         focus: "#4a1fd6",
-        side: "#f6f6f3",
+        side: "#f1f1ec",
         select: "#c9f13d",
+        hover: "#e6e6df",
+        code: "#f5f5f1",
+        button: "#14121f",
+        onButton: "#c9f13d",
+        syntax: { keyword: "#4a1fd6", string: "#00703a", function: "#bf3600", rest: "#3f3d52" },
       },
     },
   },
@@ -197,6 +202,14 @@ const scale = (p, c) =>
     ...[0.16, 0.32, 0.46, 0.6, 0.72, 0.83, 0.92].map((t, i) => [String((i + 3) * 100), mix(c, p.bg, t)]),
   ])
 
+const syntax = (p) => {
+  const { keyword, string, function: fn, rest } = p.syntax ?? {}
+  return {
+    keyword: keyword ?? p.pink, operator: rest ?? p.pink, function: fn ?? p.lime, string: string ?? p.yellow,
+    number: rest ?? p.purple, type: rest ?? p.cyan, property: rest ?? p.cyan,
+  }
+}
+
 const mode = (p) => ({
   hue: {
     gray: {
@@ -207,14 +220,14 @@ const mode = (p) => ({
     accent: "$hue.cyan", interactive: scale(p, p.accent), neutral: "$hue.gray",
   },
   text: { action: { primary: { $focused: p.onFill }, destructive: { base: p.bg } } },
-  background: { action: { primary: { $hovered: p.high, $focused: p.fill }, secondary: { $hovered: p.high } } },
+  background: { action: { primary: { $hovered: p.hover ?? p.high, $focused: p.fill }, secondary: { $hovered: p.hover ?? p.high } } },
   border: { base: p.border },
   scrollbar: { base: p.focus },
   diff: {
     background: { added: p.addBg, removed: p.delBg },
     lineNumber: { text: p.muted, background: { added: p.addBg, removed: p.delBg } },
   },
-  syntax: { keyword: p.pink, operator: p.pink, function: p.lime, number: p.purple },
+  syntax: p.syntax ? syntax(p) : { keyword: p.pink, operator: p.pink, function: p.lime, number: p.purple },
   markdown: { linkText: p.pink, imageText: p.pink, code: p.lime, strong: p.yellow },
 })
 
@@ -227,7 +240,7 @@ const gui = (p, dark) => {
   const states = { info: state(p.purple), success: state(p.green), danger: state(p.red), warning: state(p.yellow) }
   const v2Overrides = {
     "background-bg-base": p.bg, "background-bg-deep": dark ? p.deep : p.side ?? p.panel,
-    "background-bg-layer-01": dark ? mix(p.bg, p.high, 0.18) : mix(p.bg, p.panel, 0.35), "background-bg-layer-02": p.high,
+    "background-bg-layer-01": dark ? mix(p.bg, p.high, 0.18) : p.code ?? mix(p.bg, p.panel, 0.35), "background-bg-layer-02": p.high,
     "background-bg-layer-03": mix(p.high, p.max, 0.5), "background-bg-layer-04": p.max,
     "background-bg-accent": p.fill, "background-bg-code-path": mix(p.accent, p.bg, 0.86),
     "text-text-base": p.text, "text-text-muted": p.muted, "text-text-faint": mix(p.muted, p.bg, 0.2),
@@ -240,7 +253,12 @@ const gui = (p, dark) => {
     "agent-plan-solid": p.cyan, "agent-build-solid": p.accent, "agent-explore-solid": p.yellow,
     "agent-review-solid": p.green, "agent-writer-solid": p.pink,
   }
-  if (p.select) Object.assign(v2Overrides, { "overlay-simple-overlay-hover": p.select + "59", "overlay-simple-overlay-pressed": p.select })
+  if (p.select) Object.assign(v2Overrides, { "overlay-simple-overlay-hover": p.hover ?? p.select + "59", "overlay-simple-overlay-pressed": p.select })
+  if (p.button) Object.assign(v2Overrides, {
+    "background-bg-contrast": p.button, "background-bg-icon-button-contrast": p.button, "background-bg-accent": p.button,
+    "text-text-contrast": p.onButton, "icon-icon-contrast": p.onButton,
+  })
+  const sx = syntax(p)
   for (const [name, s] of Object.entries(states))
     for (const part of ["bg", "fg", "border"]) v2Overrides[`state-${part}-${name}`] = s[part]
   return {
@@ -250,11 +268,11 @@ const gui = (p, dark) => {
     },
     overrides: {
       "text-stronger": p.strongText, "text-strong": p.text, "text-base": p.text, "text-weak": p.muted,
-      "background-stronger": p.panel, "surface-raised-stronger-non-alpha": p.high,
-      "surface-raised-base-hover": p.high, "icon-interactive-base": p.focus,
-      "syntax-comment": p.muted, "syntax-string": p.yellow, "syntax-keyword": p.pink, "syntax-primitive": p.lime,
-      "syntax-property": p.cyan, "syntax-type": p.cyan, "syntax-constant": p.purple,
-      "syntax-punctuation": p.muted, "syntax-operator": p.pink, "syntax-regexp": p.text,
+      "background-stronger": p.code ?? p.panel, "surface-raised-stronger-non-alpha": p.high,
+      "surface-raised-base-hover": p.hover ?? p.high, "icon-interactive-base": p.focus,
+      "syntax-comment": p.muted, "syntax-string": sx.string, "syntax-keyword": sx.keyword, "syntax-primitive": sx.function,
+      "syntax-property": sx.property, "syntax-type": sx.type, "syntax-constant": sx.number,
+      "syntax-punctuation": p.muted, "syntax-operator": sx.operator, "syntax-regexp": p.text,
       "syntax-info": p.cyan, "syntax-variable": p.text, "syntax-diff-add": p.green, "syntax-diff-delete": p.red,
     },
     v2Overrides,
@@ -296,18 +314,18 @@ if (out) {
   const code = `<i class=c>// 计算本周剩余额度</i>\n<i class=k>export function</i> <i class=f>remaining</i>(used: <i class=t>number</i>) {\n  <i class=k>const</i> label <i class=k>=</i> <i class=s>"本周额度"</i>\n  <i class=k>return</i> { label, left: <i class=n>100</i> <i class=k>-</i> used }\n}`
   const diff = `<div class=del>- const theme = "dracula"</div><div class=add>+ const theme = "daruma"</div>`
   const card = (n) => `<section class="${n}"><h2>TUI · ${n === "dark" ? "Daruma" : "Amurad"}</h2><div class=tui><main><div class=user>把主题换成我的个人配色</div><p><b class=h># 配色方案</b></p><p>以 <i class=f>Dracula</i> 为基准，<i class=l>个人站色板</i>替换强调色。</p><pre>${code}</pre>${diff}<p><i class=ok>✓ 通过</i>  <i class=warn>! 警告</i>  <i class=err>✗ 错误</i>  <i class=c>次要文字</i></p><div class=input><b class=h>Build</b> <i class=c>Claude Opus 5.6</i></div></main><aside><b>会话</b><div class=sel>个人主题</div><div>额度检查</div><div class=c>博客封面</div></aside></div></section><section class="${n}"><h2>GUI · ${n === "dark" ? "Daruma" : "Amurad"}</h2><div class=gui><aside><b>Designs</b><div class=gsel>个人主题</div><div>额度检查</div><div class=c>博客封面</div></aside><main><div class=bubble>把主题换成我的个人配色</div><h3>配色方案</h3><p>以 Dracula 为基准，<i class=l2>个人站色板</i>替换强调色。</p><pre>${code}</pre>${diff}<div class=composer><span class=c>输入消息</span><button>发送</button></div></main></div></section>`
-  const vars = Object.entries(palette).map(([n, p]) => `.${n}{${Object.entries(p).map(([k, v]) => `--${k}:${v}`).join(";")}}`).join("\n")
+  const vars = Object.entries(palette).map(([n, p]) => `.${n}{${Object.entries({ ...p, ...Object.fromEntries(Object.entries(syntax(p)).map(([k, v]) => [`s-${k}`, v])) }).map(([k, v]) => `--${k}:${v}`).join(";")}}`).join("\n")
   writeFileSync(out, `<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Daruma · OpenCode 主题预览</title><style>
 ${vars}
 *{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:1fr 1fr;font:14px/1.6 "Avenir Next","PingFang SC",sans-serif}
 section{background:var(--deep);color:var(--text);padding:20px}h2{font-size:13px;margin:0 0 10px;color:var(--muted)}i{font-style:normal}
 .tui,.gui{display:flex;background:var(--bg);border:1px solid var(--border);min-height:460px}.gui{border-radius:12px;overflow:hidden}.gui aside{background:var(--side,var(--panel))}main{flex:1;padding:18px;min-width:0}
 .tui,.tui pre,pre{font-family:Menlo,"PingFang SC",monospace;font-size:13px}aside{width:150px;padding:18px 12px;background:var(--panel)}aside div{padding:4px 8px}
-pre{background:var(--panel);padding:12px;overflow:auto}.gui pre{border-radius:8px}.user{background:var(--panel);border-left:3px solid var(--fill);padding:10px}
+pre{background:var(--code,var(--panel));padding:12px;overflow:auto}.gui pre{border-radius:8px}.user{background:var(--panel);border-left:3px solid var(--fill);padding:10px}
 .sel{background:var(--fill);color:var(--onFill)}.gsel{background:var(--select,var(--high));border-radius:6px}.input{background:var(--high);border-left:3px solid var(--focus);padding:10px}
 .bubble{background:var(--high);border-radius:12px;padding:8px 14px;width:fit-content;margin-left:auto}.composer{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:14px}
-button{background:var(--fill);color:var(--onFill);border:0;border-radius:8px;padding:6px 14px;font-weight:700}
-.c{color:var(--muted)}.k{color:var(--pink)}.f{color:var(--lime)}.t,.l{color:var(--cyan)}.s,.warn{color:var(--yellow)}.n{color:var(--purple)}.h,.l2{color:var(--accent)}.ok{color:var(--green)}.err{color:var(--red)}
+button{background:var(--button,var(--fill));color:var(--onButton,var(--onFill));border:0;border-radius:8px;padding:6px 14px;font-weight:700}
+.c{color:var(--muted)}.k{color:var(--pink)}.f{color:var(--lime)}.t,.l{color:var(--cyan)}.s,.warn{color:var(--yellow)}.n{color:var(--purple)}.h,.l2{color:var(--accent)}pre .k{color:var(--s-keyword)}pre .f{color:var(--s-function)}pre .s{color:var(--s-string)}pre .t{color:var(--s-type)}pre .n{color:var(--s-number)}.ok{color:var(--green)}.err{color:var(--red)}
 .add{background:var(--addBg);color:var(--green)}.del{background:var(--delBg);color:var(--red)}.add,.del{font:13px/1.7 Menlo,monospace;padding:0 12px}
 </style>${card("dark")}${card("light")}</html>`)
 }
