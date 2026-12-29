@@ -15,6 +15,7 @@ opencode-themes/
 │   └── OpenCode       # Ghostty user theme file
 ├── pi/                # Pi coding agent theme
 │   └── opencode.json  # Complete Pi TUI semantic color mapping
+├── opencode/          # Daruma theme for OpenCode itself; build.mjs generates tui/ and gui/
 ├── website/           # Landing page / showcase
 └── README.md
 ```
@@ -26,7 +27,8 @@ opencode-themes/
 - CSS download URL: `https://raw.githubusercontent.com/nxxxsooo/opencode-themes/main/typora/opencode.css`
 
 ## Patterns & Conventions
-- All themes derive from OpenCode TUI palette: primary=#fab283, accent=#9d7cd8, secondary=#5c9cf5
+- `opencode/` (Daruma) uses the mjshao palette on a Dracula/Alucard base. Edit `opencode/build.mjs`, never the generated `tui/daruma.json` or `gui/init.ts`
+- All other themes derive from OpenCode TUI palette: primary=#fab283, accent=#9d7cd8, secondary=#5c9cf5
 - The Obsidian theme lives only in the `obsidian-opencode-theme` repo; change and release it there
 - Typora theme submitted to official gallery via PR to typora/theme.typora.io (PR #460, 2026-03-23)
 - Ghostty theme can be installed to `~/.config/ghostty/themes/OpenCode` and activated via `theme = dark:OpenCode,light:Aura`

@@ -33,6 +33,7 @@ OpenCode Themes bring the terminal to your writing tools — deep blacks, precis
 | <img src="https://img.shields.io/badge/Typora-5fd4bb?style=flat-square" /> | ✅ Ready | [`typora/`](typora/) |
 | <img src="https://img.shields.io/badge/Ghostty-fab283?style=flat-square" /> | ✅ Ready | [`ghostty/`](ghostty/) |
 | <img src="https://img.shields.io/badge/Pi-5c9cf5?style=flat-square" /> | ✅ Ready | [`pi/`](pi/) |
+| <img src="https://img.shields.io/badge/OpenCode-ff6a3d?style=flat-square" /> | ✅ Ready: Daruma, dark and light | [`opencode/`](opencode/) |
 
 ---
 
@@ -128,6 +129,31 @@ To try it without installing:
 pi --theme ./pi/opencode.json
 ```
 
+### OpenCode: Daruma
+
+![Daruma in the TUI and desktop app, dark and light](opencode/preview.png)
+
+A theme for OpenCode itself. The dark mode starts from Dracula and the light mode from its Alucard counterpart, retuned to orange, cream and indigo ink. The palette preview above is a mock-up. The TUI and the desktop app load themes separately, so install the one you use.
+
+**TUI**
+
+```bash
+mkdir -p ~/.config/opencode/themes
+curl -fsSL https://raw.githubusercontent.com/nxxxsooo/opencode-themes/main/opencode/tui/daruma.json -o ~/.config/opencode/themes/daruma.json
+```
+
+Restart OpenCode, run `/themes` and select `daruma`.
+
+**Desktop app** (uses the experimental GUI plugin API, contract 1.22)
+
+1. Clone this repository.
+2. Add the absolute path of its `opencode/gui` folder to `plugins` in `~/.config/opencode/opencode.jsonc`:
+   ```jsonc
+   "plugins": ["/path/to/opencode-themes/opencode/gui"]
+   ```
+3. Select **Daruma** in **Settings** → **Appearance** → **Theme**.
+
+To change colors, edit `palette` in `opencode/build.mjs` and run `node opencode/build.mjs`. It regenerates both themes.
 ### 🤖 For AI Agents (One-liner)
 
 ```bash
@@ -187,6 +213,10 @@ opencode-themes/
 │   └── OpenCode        # Ghostty user theme file
 ├── pi/                 # Pi coding agent theme
 │   └── opencode.json   # Complete Pi TUI color mapping
+├── opencode/           # Daruma, a theme for OpenCode itself
+│   ├── build.mjs       # Palette and generator
+│   ├── tui/            # TUI theme file
+│   └── gui/            # Desktop app plugin
 ├── website/            # Landing page
 │   └── index.html      # Static site for GitHub Pages
 └── README.md
@@ -198,6 +228,7 @@ opencode-themes/
 
 - Terminal aesthetic from [OpenCode](https://github.com/sst/opencode)
 - Font rendering tuned for [Ghostty](https://ghostty.org)
+- Daruma is based on [Dracula](https://draculatheme.com) and its light counterpart, Alucard
 - Pi theme format from [Pi](https://github.com/earendil-works/pi)
 - README format inspired by [Bloom Theme](https://github.com/webkubor/typora-Bloom-theme)
 

@@ -1,0 +1,6 @@
+id = "daruma"
+name = "Daruma"
+version = "0.1.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Dracula and Alucard retuned to the mjshao palette"
