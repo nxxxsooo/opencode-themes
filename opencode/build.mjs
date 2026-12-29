@@ -9,7 +9,7 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 const mix = (a, b, t) =>
   "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("")
 
-// side: desktop sidebar in light mode, panel when absent. accent: headings and links. fill: buttons, with onFill text. focus: thin lines, dots and icons.
+// side: desktop sidebar in light mode, panel when absent. select: selected and hovered rows in the desktop app. accent: headings and links. fill: buttons, with onFill text. focus: thin lines, dots and icons.
 export const variants = [
   {
     id: "daruma", name: "Daruma",
@@ -41,11 +41,11 @@ export const variants = [
         focus: "#ff6a3d",
       },
       light: {
-        bg: "#fffbf7",
-        panel: "#ffe0cc",
-        high: "#ff7a4d",
-        max: "#ff6a3d",
-        deep: "#ffeee3",
+        bg: "#ffffff",
+        panel: "#f7f5f3",
+        high: "#ffc4a8",
+        max: "#ff9a70",
+        deep: "#fbfaf9",
         text: "#14103a",
         muted: "#453c60",
         strongText: "#0c0928",
@@ -60,12 +60,13 @@ export const variants = [
         pink: "#c00070",
         fill: "#ff6a3d",
         onFill: "#14103a",
-        border: "#ffb08c",
+        border: "#e4dfda",
         addBg: "#c8f5b0",
         delBg: "#ffc9d2",
         accent: "#4a1fd6",
         focus: "#4a1fd6",
-        side: "#ffa57e",
+        side: "#f7f5f3",
+        select: "#ff8a5e",
       },
     },
   },
@@ -99,11 +100,11 @@ export const variants = [
         focus: "#c9f13d",
       },
       light: {
-        bg: "#fdfff5",
-        panel: "#e6fb94",
-        high: "#c9f13d",
-        max: "#b3e010",
-        deep: "#f1fdc0",
+        bg: "#ffffff",
+        panel: "#f6f6f3",
+        high: "#dcf77f",
+        max: "#c9f13d",
+        deep: "#fafaf8",
         text: "#14103a",
         muted: "#4a4668",
         strongText: "#0c0928",
@@ -118,11 +119,13 @@ export const variants = [
         pink: "#c00070",
         fill: "#c9f13d",
         onFill: "#14103a",
-        border: "#b9d944",
+        border: "#dfdfd8",
         addBg: "#b8f5c8",
         delBg: "#ffc9d2",
         accent: "#4a1fd6",
         focus: "#4a1fd6",
+        side: "#f6f6f3",
+        select: "#c9f13d",
       },
     },
   },
@@ -156,11 +159,11 @@ export const variants = [
         focus: "#c9f13d",
       },
       light: {
-        bg: "#fbfcff",
-        panel: "#dde3ff",
-        high: "#c9f13d",
-        max: "#b3e010",
-        deep: "#ecefff",
+        bg: "#ffffff",
+        panel: "#f5f5f8",
+        high: "#cfd8ff",
+        max: "#a9b8ff",
+        deep: "#fafafc",
         text: "#14103a",
         muted: "#3a3b66",
         strongText: "#0c0928",
@@ -175,12 +178,13 @@ export const variants = [
         pink: "#b83400",
         fill: "#c9f13d",
         onFill: "#14103a",
-        border: "#a3b2fa",
+        border: "#dddde6",
         addBg: "#b8f5c8",
         delBg: "#ffc9d2",
         accent: "#1c33e6",
         focus: "#1c33e6",
-        side: "#93a6ff",
+        side: "#f5f5f8",
+        select: "#c9f13d",
       },
     },
   },
@@ -236,6 +240,7 @@ const gui = (p, dark) => {
     "agent-plan-solid": p.cyan, "agent-build-solid": p.accent, "agent-explore-solid": p.yellow,
     "agent-review-solid": p.green, "agent-writer-solid": p.pink,
   }
+  if (p.select) Object.assign(v2Overrides, { "overlay-simple-overlay-hover": p.select + "59", "overlay-simple-overlay-pressed": p.select })
   for (const [name, s] of Object.entries(states))
     for (const part of ["bg", "fg", "border"]) v2Overrides[`state-${part}-${name}`] = s[part]
   return {
@@ -299,7 +304,7 @@ section{background:var(--deep);color:var(--text);padding:20px}h2{font-size:13px;
 .tui,.gui{display:flex;background:var(--bg);border:1px solid var(--border);min-height:460px}.gui{border-radius:12px;overflow:hidden}.gui aside{background:var(--side,var(--panel))}main{flex:1;padding:18px;min-width:0}
 .tui,.tui pre,pre{font-family:Menlo,"PingFang SC",monospace;font-size:13px}aside{width:150px;padding:18px 12px;background:var(--panel)}aside div{padding:4px 8px}
 pre{background:var(--panel);padding:12px;overflow:auto}.gui pre{border-radius:8px}.user{background:var(--panel);border-left:3px solid var(--fill);padding:10px}
-.sel{background:var(--fill);color:var(--onFill)}.gsel{background:var(--high);border-radius:6px}.input{background:var(--high);border-left:3px solid var(--focus);padding:10px}
+.sel{background:var(--fill);color:var(--onFill)}.gsel{background:var(--select,var(--high));border-radius:6px}.input{background:var(--high);border-left:3px solid var(--focus);padding:10px}
 .bubble{background:var(--high);border-radius:12px;padding:8px 14px;width:fit-content;margin-left:auto}.composer{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:14px}
 button{background:var(--fill);color:var(--onFill);border:0;border-radius:8px;padding:6px 14px;font-weight:700}
 .c{color:var(--muted)}.k{color:var(--pink)}.f{color:var(--lime)}.t,.l{color:var(--cyan)}.s,.warn{color:var(--yellow)}.n{color:var(--purple)}.h,.l2{color:var(--accent)}.ok{color:var(--green)}.err{color:var(--red)}
