@@ -16,7 +16,7 @@ Dark theme for Obsidian inspired by the OpenCode terminal aesthetic. Published t
 - Screenshot must be 512x288 per Obsidian community guidelines
 - Terminal-inspired color palette with font support for terminal plugins
 - Tag format: bare version (`1.3.0`), not `v1.3.0`
-- This repo is the only source of the Obsidian theme; `opencode-themes` keeps just a screenshot and links here
+- The source is `obsidian/opencode/` in `opencode-themes`; the `obsidian-opencode-theme` repository is a mirror written by `obsidian/release.sh`
 - Obsidian installs from the GitHub Release whose tag equals the manifest version: attach `theme.css` and `manifest.json` to every release
 - `--file-line-width` is `clamp(500px, 65vw, 1000px)`
 - Width-constraining rules (`.cm-sizer`, `.markdown-preview-sizer`) must be scoped under `.is-readable-line-width` to not break readable line length toggle

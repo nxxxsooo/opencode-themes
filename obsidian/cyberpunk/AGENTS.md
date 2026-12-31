@@ -17,7 +17,7 @@ Single-file theme: `theme.css` + `manifest.json`. No build step.
 - Font: Rajdhani (Google Fonts import) + PingFang SC fallback
 
 ## Deployment
-- **Source**: `GitHub/obsidian-cyberpunk-theme/theme.css`
+- **Source**: `obsidian/cyberpunk/` in `opencode-themes`; the `obsidian-cyberpunk-theme` repository is a mirror written by `obsidian/release.sh`
 - Test in a throwaway vault: copy `theme.css` and `manifest.json` to `.obsidian/themes/Cyberpunk/`
 - Obsidian installs from the GitHub Release whose tag equals the manifest version (bare, `1.1.1`): attach `theme.css` and `manifest.json`
 
