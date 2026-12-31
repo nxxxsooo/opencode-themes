@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="obsidian/screenshot.png" alt="OpenCode Themes" width="600" />
+  <img src="obsidian/opencode/screenshot.png" alt="OpenCode Themes" width="600" />
 </p>
 
 <h1 align="center">OpenCode Themes</h1>
@@ -29,7 +29,7 @@ OpenCode Themes bring the terminal to your writing tools — deep blacks, precis
 
 | Editor | Status | Source |
 |--------|--------|--------|
-| <img src="https://img.shields.io/badge/Obsidian-d19af8?style=flat-square&logo=obsidian&logoColor=white" /> | ✅ Published to Community Themes | [obsidian-opencode-theme](https://github.com/nxxxsooo/obsidian-opencode-theme) |
+| <img src="https://img.shields.io/badge/Obsidian-d19af8?style=flat-square&logo=obsidian&logoColor=white" /> | ✅ Published to Community Themes | [`obsidian/`](obsidian/): OpenCode and Cyberpunk |
 | <img src="https://img.shields.io/badge/Typora-5fd4bb?style=flat-square" /> | ✅ Ready | [`typora/`](typora/) |
 | <img src="https://img.shields.io/badge/Ghostty-fab283?style=flat-square" /> | ✅ Ready | [`ghostty/`](ghostty/) |
 | <img src="https://img.shields.io/badge/Pi-5c9cf5?style=flat-square" /> | ✅ Ready | [`pi/`](pi/) |
@@ -204,8 +204,10 @@ echo "✅ Pi OpenCode theme installed — select opencode in /settings"
 
 ```
 opencode-themes/
-├── obsidian/           # Preview only; source: obsidian-opencode-theme
-│   └── screenshot.png
+├── obsidian/           # Obsidian themes
+│   ├── opencode/       # OpenCode
+│   ├── cyberpunk/      # Cyberpunk
+│   └── release.sh      # Mirrors a theme to its own repository
 ├── typora/             # Typora theme
 │   ├── opencode.css    # Main theme stylesheet
 │   └── opencode/       # Asset folder (fonts/images)
