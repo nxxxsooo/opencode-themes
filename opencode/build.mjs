@@ -74,30 +74,38 @@ export const variants = [
     id: "daruma-lime", name: "Daruma Lime",
     palette: {
       dark: {
-        bg: "#14131f",
-        panel: "#0d0c16",
-        high: "#4a2bd0",
-        max: "#6544f0",
-        deep: "#08070f",
-        text: "#fbfff0",
-        muted: "#b3b0cc",
+        bg: "#1a1634",
+        panel: "#221d44",
+        high: "#46309f",
+        max: "#5a3fe0",
+        deep: "#120f27",
+        text: "#fcfaff",
+        muted: "#b7b0da",
         strongText: "#ffffff",
-        red: "#ff5c7a",
-        orange: "#ff7a45",
-        yellow: "#ffd24d",
-        green: "#4dea8c",
+        red: "#ff6b81",
+        orange: "#ff9a5c",
+        yellow: "#ffd35c",
+        green: "#4de8a0",
         lime: "#c9f13d",
-        cyan: "#5ce1ff",
-        blue: "#8fa8ff",
-        purple: "#b99aff",
-        pink: "#ff80c8",
+        cyan: "#62e0f5",
+        blue: "#8fb4ff",
+        purple: "#b7a2ff",
+        pink: "#ff8ac8",
         fill: "#c9f13d",
-        onFill: "#14103a",
-        border: "#3f3a66",
-        addBg: "#0b4a33",
-        delBg: "#5a1038",
-        accent: "#c9f13d",
+        onFill: "#14150f",
+        border: "#362f68",
+        addBg: "#103d2c",
+        delBg: "#4d1c2a",
+        accent: "#ff9ecb",
         focus: "#c9f13d",
+        select: "#5b36e6",
+        hover: "#2a2453",
+        code: "#13102a",
+        button: "#c9f13d",
+        onButton: "#14150f",
+        syntax: { keyword: "#ff9ecb", string: "#c9f13d", function: "#ff9a5c", rest: "#dfdaf6" },
+        // The TUI draws agent labels with step 400 of these hues, also on the violet composer.
+        brightLabels: true,
       },
       light: {
         bg: "#fafaf7",
@@ -195,7 +203,18 @@ export const variants = [
   },
 ]
 
+const lum = (h) => {
+  const v = rgb(h).map((x) => x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+}
+const contrast = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m)
+  return +((x + 0.05) / (y + 0.05)).toFixed(2)
+}
 const HUES = ["red", "orange", "yellow", "green", "cyan", "blue", "purple"]
+// The bright 400 step is the hue itself, or its light tint where the hue is under 4.5:1 on high.
+const label = (p, c) => (contrast(c, p.high) >= 4.5 ? c : mix(c, p.strongText, 0.35))
+
 const scale = (p, c) =>
   Object.fromEntries([
     ["100", mix(c, p.strongText, 0.35)], ["200", c],
@@ -221,7 +240,7 @@ const mode = (p) => ({
       100: p.strongText, 200: p.text, 300: mix(p.text, p.muted, 0.5), 400: p.muted, 500: p.max,
       600: p.high, 700: p.panel, 800: p.bg, 900: p.deep,
     },
-    ...Object.fromEntries(HUES.map((h) => [h, scale(p, p[h])])),
+    ...Object.fromEntries(HUES.map((h) => [h, { ...scale(p, p[h]), ...(p.brightLabels && source.base.categorical.includes(h) && { 400: label(p, p[h]) }) }])),
     accent: "$hue.cyan", interactive: scale(p, p.accent), neutral: "$hue.gray",
   },
   text: { action: { primary: { $focused: p.onFill }, destructive: { base: p.bg } } },
@@ -297,14 +316,6 @@ writeFileSync(
   `id = "daruma"\nname = "Daruma"\nversion = "0.1.0"\ncontract = "1.22"\nentry = "init.ts"\ndescription = "Dracula and Alucard retuned to the mjshao palette"\n`,
 )
 
-const lum = (h) => {
-  const v = rgb(h).map((x) => x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
-  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
-}
-const contrast = (a, b) => {
-  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m)
-  return +((x + 0.05) / (y + 0.05)).toFixed(2)
-}
 for (const { id, palette } of variants) for (const [mode, p] of Object.entries(palette)) {
   const name = `${id} ${mode}`
   const fg = ["text", "muted", "accent", ...HUES, "lime", "pink"]
@@ -312,6 +323,33 @@ for (const { id, palette } of variants) for (const [mode, p] of Object.entries(p
     console.log(name, bg, fg.map((f) => `${f} ${contrast(p[f], p[bg])}`).join("  "))
   console.log(name, "onFill", contrast(p.onFill, p.fill), "add", contrast(p.green, p.addBg), "del", contrast(p.red, p.delBg))
 }
+
+// Daruma Lime dark fails the build below these ratios.
+const checkDark = (p) => {
+  const need = (role, fg, bg, floor = 4.5) => {
+    if (contrast(fg, bg) >= floor) return
+    console.error(`FAIL daruma-lime dark ${role}: ${fg} on ${bg} = ${contrast(fg, bg)}`)
+    process.exitCode = 1
+  }
+  const composer = mix(p.bg, p.high, 0.18)
+  for (const bg of [p.bg, p.deep, p.panel, p.code, composer]) {
+    need("text", p.text, bg)
+    need("muted", p.muted, bg)
+    need("link", p.accent, bg)
+    for (const c of Object.values(p.syntax)) need("code", c, bg)
+    for (const h of [...HUES, "lime", "pink"]) need(h, p[h], bg)
+    need("focus", p.focus, bg, 3)
+  }
+  for (const bg of [p.select, p.hover, p.high]) need("text", p.text, bg)
+  need("muted", p.muted, p.high)
+  need("button", p.onButton, p.button)
+  need("onFill", p.onFill, p.fill)
+  need("diff add", p.green, p.addBg)
+  need("diff del", p.red, p.delBg)
+  const { hue } = mode(p)
+  for (const h of source.base.categorical) for (const bg of [p.bg, p.high]) need(`agent label ${h}`, hue[h][400], bg)
+}
+checkDark(variants.find(({ id }) => id === "daruma-lime").palette.dark)
 
 const out = process.argv[2]
 if (out) {
