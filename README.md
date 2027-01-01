@@ -6,6 +6,7 @@
 
 <p align="center">
   <strong>Terminal-inspired dark themes for <a href="https://obsidian.md">Obsidian</a>, <a href="https://typora.io">Typora</a>, <a href="https://ghostty.org">Ghostty</a>, and <a href="https://github.com/earendil-works/pi">Pi</a>.</strong><br/>
+  Plus <a href="#opencode-daruma">Daruma</a>, dark and light, for OpenCode itself.<br/>
   Deep blacks · Precise contrast · Built for focus.
 </p>
 
@@ -33,7 +34,7 @@ OpenCode Themes bring the terminal to your writing tools — deep blacks, precis
 | <img src="https://img.shields.io/badge/Typora-5fd4bb?style=flat-square" /> | ✅ Ready | [`typora/`](typora/) |
 | <img src="https://img.shields.io/badge/Ghostty-fab283?style=flat-square" /> | ✅ Ready | [`ghostty/`](ghostty/) |
 | <img src="https://img.shields.io/badge/Pi-5c9cf5?style=flat-square" /> | ✅ Ready | [`pi/`](pi/) |
-| <img src="https://img.shields.io/badge/OpenCode-ff6a3d?style=flat-square" /> | ✅ Ready: Daruma, dark and light | [`opencode/`](opencode/) |
+| <img src="https://img.shields.io/badge/OpenCode-ff6a3d?style=flat-square" /> | ✅ Ready: Daruma in three variants, dark and light | [`opencode/`](opencode/) |
 
 ---
 
@@ -131,18 +132,28 @@ pi --theme ./pi/opencode.json
 
 ### OpenCode: Daruma
 
-![Daruma in the TUI and desktop app, dark and light](opencode/preview.png)
+![Daruma Lime, Daruma and Daruma Indigo in the OpenCode desktop app, dark and light](opencode/preview.png)
 
-A theme for OpenCode itself. The dark mode starts from Dracula and the light mode from its Alucard counterpart, retuned to orange, cream and indigo ink. The palette preview above is a mock-up. The TUI and the desktop app load themes separately, so install the one you use.
+A theme for OpenCode itself, in three variants. Each has a dark and a light mode. The captures above are from the desktop app.
+
+| Theme | Dark | Light |
+|-------|------|-------|
+| **Daruma Lime** (`daruma-lime`) | Violet ink, hot pink links, lime buttons and list selection | Near white with lime selection and ink buttons |
+| **Daruma** (`daruma`) | Indigo ink with orange accents | White with orange selection |
+| **Daruma Indigo** (`daruma-indigo`) | Deep blue with lime buttons | White with lime selection |
+
+The TUI and the desktop app load themes separately, so install the one you use.
 
 **TUI**
 
 ```bash
 mkdir -p ~/.config/opencode/themes
-curl -fsSL https://raw.githubusercontent.com/nxxxsooo/opencode-themes/main/opencode/tui/daruma.json -o ~/.config/opencode/themes/daruma.json
+for t in daruma daruma-lime daruma-indigo; do
+  curl -fsSL https://raw.githubusercontent.com/nxxxsooo/opencode-themes/main/opencode/tui/$t.json -o ~/.config/opencode/themes/$t.json
+done
 ```
 
-Restart OpenCode, run `/themes` and select `daruma`.
+Restart OpenCode, run `/themes` and select one. To update, run the same commands again and restart.
 
 **Desktop app** (uses the experimental GUI plugin API, contract 1.22)
 
@@ -151,9 +162,17 @@ Restart OpenCode, run `/themes` and select `daruma`.
    ```jsonc
    "plugins": ["/path/to/opencode-themes/opencode/gui"]
    ```
-3. Select **Daruma** in **Settings** → **Appearance** → **Theme**.
+3. Enable the **Daruma** plugin when the app asks, then select a theme in **Settings** → **Appearance** → **Theme**.
 
-To change colors, edit `palette` in `opencode/build.mjs` and run `node opencode/build.mjs`. It regenerates both themes.
+To update, run `git pull` in the clone. The app asks to enable the plugin again because its file changed.
+
+**Known limits**
+
+- An agent with its own `color` in your OpenCode config keeps that colour, whatever the theme. Check that it reads on the input area: a lime agent colour nearly disappears on Daruma Lime light.
+- In Daruma Lime dark, the TUI draws the description on a selected dialog row in pale lavender on lime (1.58:1), for example in the agent picker.
+
+To change colors, edit `palette` in `opencode/build.mjs` and run `node opencode/build.mjs`. It regenerates both themes and fails if Daruma Lime dark text drops below its contrast ratios.
+
 ### 🤖 For AI Agents (One-liner)
 
 ```bash
@@ -217,7 +236,7 @@ opencode-themes/
 │   └── opencode.json   # Complete Pi TUI color mapping
 ├── opencode/           # Daruma, a theme for OpenCode itself
 │   ├── build.mjs       # Palette and generator
-│   ├── tui/            # TUI theme file
+│   ├── tui/            # TUI theme files
 │   └── gui/            # Desktop app plugin
 ├── website/            # Landing page
 │   └── index.html      # Static site for GitHub Pages
@@ -230,7 +249,7 @@ opencode-themes/
 
 - Terminal aesthetic from [OpenCode](https://github.com/sst/opencode)
 - Font rendering tuned for [Ghostty](https://ghostty.org)
-- Daruma is based on [Dracula](https://draculatheme.com) and its light counterpart, Alucard
+- Daruma builds on [Dracula](https://draculatheme.com) and its light counterpart, Alucard
 - Pi theme format from [Pi](https://github.com/earendil-works/pi)
 - README format inspired by [Bloom Theme](https://github.com/webkubor/typora-Bloom-theme)
 
